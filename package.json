@@ -1,0 +1,17 @@
+{
+  "name": "spec-drift",
+  "version": "0.1.0",
+  "description": "Keeps a test suite in step with a huge, constantly changing Excel spec. Made-up theme park rulebook.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Wesley Thijs",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "rulebook": "tsx scripts/make-rulebook.ts",
+    "parse": "tsx src/cli.ts parse",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "exceljs": "^4.4.0", "zod": "^4.0.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "tsx": "^4.20.0", "typescript": "^5.9.0", "vitest": "^3.2.0" }
+}

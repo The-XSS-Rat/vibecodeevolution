@@ -9,14 +9,32 @@ The domain is a **made-up theme park** ("Lantern Bay"): tickets, combos, discoun
 - Generator for a deterministic release-1 rulebook with planted bad rows: `npm run rulebook`
 - Parser: Excel rows into typed rules (zod), Dutch and English headers, stable rule IDs based on what a rule says, not where it sits
 - No silent drops: every row is either a rule or listed as unparsed with a reason
+- Legacy app to compare every release against
 - Tests: `npm test`
 
 ```
 npm install
 npm run rulebook
 npm run parse      # 37 rows, 35 rules, 2 unparsed (planted)
+npm run legacy     # old app on :4100
 npm test
 ```
+
+## The legacy app
+
+`legacy/server.cjs` is the old Lantern Bay ticket and ride checker: hardcoded tables, no spec file, written the old way on purpose. Every new release has to give the same answer as the legacy app for every rule, and be at least as fast at the 95th percentile.
+
+```
+node legacy/server.cjs     # http://localhost:4100/quote?ticket=day&season=mid&age=30
+```
+
+### Legacy quirks (answer key)
+
+| Where | Spec says | Legacy does |
+|---|---|---|
+| Drop Tower min height | 130 cm | 128 cm |
+
+The tests prove the comparison finds exactly these and nothing else.
 
 ## Roadmap
 

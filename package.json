@@ -9,6 +9,7 @@
   "scripts": {
     "rulebook": "tsx scripts/make-rulebook.ts",
     "parse": "tsx src/cli.ts parse",
+    "legacy": "node legacy/server.cjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
